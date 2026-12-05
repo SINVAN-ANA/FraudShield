@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Fraud Shield — Check a suspicious message"},{"path":"/guides","title":"Fraud Shield — Scam guides"},{"path":"/guides/:slug","title":"Fraud Shield — Scam guide"},{"path":"/help","title":"Fraud Shield — What to do now"},{"path":"/monitoring","title":"Fraud Shield — Private monitoring dashboard"}]}

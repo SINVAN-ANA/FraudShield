@@ -1,7 +1,7 @@
-import { eq } from "drizzle-orm";
+import { desc, eq, gte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { analysisMetrics, InsertUser, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -131,6 +131,51 @@ export async function getUserByOpenId(openId: string) {
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
 
   return result.length > 0 ? result[0] : undefined;
+}
+
+export async function recordAnalysisMetric(metric: {
+  riskLevel: "SAFE" | "SUSPICIOUS" | "LIKELY_SCAM";
+  engine: "LLM" | "rule-based";
+  model: string | null;
+  latencyMs: number;
+  inputTokens: number;
+  outputTokens: number;
+}) {
+  const db = await getDb();
+  if (!db) return;
+  await db.insert(analysisMetrics).values({
+    ...metric,
+    latencyMs: Math.max(0, Math.round(metric.latencyMs)),
+    inputTokens: Math.max(0, Math.round(metric.inputTokens)),
+    outputTokens: Math.max(0, Math.round(metric.outputTokens)),
+  });
+}
+
+export async function getAnalysisMetrics(range: "24h" | "7d" | "30d" = "24h") {
+  const db = await getDb();
+  if (!db) throw new Error("Monitoring database is unavailable");
+  const days = range === "30d" ? 30 : range === "7d" ? 7 : 1;
+  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  const [summary] = await db.select({
+    requestCount: sql<number>`count(*)`,
+    averageLatencyMs: sql<number>`coalesce(avg(${analysisMetrics.latencyMs}), 0)`,
+    inputTokens: sql<number>`coalesce(sum(${analysisMetrics.inputTokens}), 0)`,
+    outputTokens: sql<number>`coalesce(sum(${analysisMetrics.outputTokens}), 0)`,
+  }).from(analysisMetrics).where(gte(analysisMetrics.createdAt, since));
+  const verdicts = await db.select({
+    riskLevel: analysisMetrics.riskLevel,
+    count: sql<number>`count(*)`,
+  }).from(analysisMetrics).where(gte(analysisMetrics.createdAt, since)).groupBy(analysisMetrics.riskLevel);
+  const recent = await db.select({
+    createdAt: analysisMetrics.createdAt,
+    riskLevel: analysisMetrics.riskLevel,
+    engine: analysisMetrics.engine,
+    model: analysisMetrics.model,
+    latencyMs: analysisMetrics.latencyMs,
+    inputTokens: analysisMetrics.inputTokens,
+    outputTokens: analysisMetrics.outputTokens,
+  }).from(analysisMetrics).where(gte(analysisMetrics.createdAt, since)).orderBy(desc(analysisMetrics.createdAt)).limit(50);
+  return { summary, verdicts, recent };
 }
 
 // TODO: add feature queries here as your schema grows.

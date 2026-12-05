@@ -22,6 +22,17 @@ export const users = mysqlTable("users", {
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
 });
 
+export const analysisMetrics = mysqlTable("analysis_metrics", {
+  id: int("id").autoincrement().primaryKey(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  riskLevel: mysqlEnum("riskLevel", ["SAFE", "SUSPICIOUS", "LIKELY_SCAM"]).notNull(),
+  engine: mysqlEnum("engine", ["LLM", "rule-based"]).notNull(),
+  model: varchar("model", { length: 80 }),
+  latencyMs: int("latencyMs").notNull(),
+  inputTokens: int("inputTokens").default(0).notNull(),
+  outputTokens: int("outputTokens").default(0).notNull(),
+});
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
