@@ -1,6 +1,6 @@
-# Fraud Shield
+# Experian Shield
 
-Fraud Shield is an English-first, mobile-friendly scam-checking app for people in India. It analyzes text, links, and call summaries users paste, focused on fake bank KYC, fake courier/parcel-fee requests, and digital-arrest or fake police/CBI approaches. The homepage is deliberately direct; supporting guides and urgent-help steps are available on separate pages.
+Experian Shield is an independent, English-first, mobile-friendly scam-checking app for people in India. It analyzes text, links, and call summaries users paste, focused on fake bank KYC, fake courier/parcel-fee requests, and digital-arrest or fake police/CBI approaches. The homepage is deliberately direct; supporting guides and urgent-help steps are available on separate pages. This educational project is not affiliated with Experian, any bank, or any government agency; it does not use Experian's logo or represent an official service.
 
 ## Pages
 

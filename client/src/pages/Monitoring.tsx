@@ -57,7 +57,7 @@ function downloadCsv(rows: Metrics["recent"]) {
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "fraud-shield-metrics.csv";
+  link.download = "experian-shield-metrics.csv";
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -117,7 +117,7 @@ export default function Monitoring() {
   if (!entered) {
     return (
       <main className="monitor-page">
-        <a className="monitor-back" href="/">← Fraud Shield</a>
+        <a className="monitor-back" href="/">← Experian Shield</a>
         <section className="monitor-lock">
           <ShieldCheck size={36} aria-hidden="true" />
           <h1>Private monitoring</h1>
@@ -144,7 +144,7 @@ export default function Monitoring() {
   if (error && !metrics) {
     return (
       <main className="monitor-page">
-        <a className="monitor-back" href="/">← Fraud Shield</a>
+        <a className="monitor-back" href="/">← Experian Shield</a>
         <section className="monitor-lock">
           <ShieldAlert size={36} aria-hidden="true" />
           <h1>Couldn’t open dashboard</h1>
@@ -163,11 +163,11 @@ export default function Monitoring() {
     <main className="monitor-page">
       <header className="monitor-header">
         <div className="monitor-header-top">
-          <a href="/">← Fraud Shield</a>
+          <a href="/">← Experian Shield</a>
           <span className="private-label"><ShieldCheck size={15} aria-hidden="true" /> PRIVATE DASHBOARD</span>
         </div>
         <h1>Detection monitoring</h1>
-        <p>{rangeLabel[range]} · Message content is never stored.</p>
+        <p>{rangeLabel[range]} · Message content is never stored · Independent project, not affiliated with Experian.</p>
       </header>
 
       <section className="monitor-toolbar" aria-label="Dashboard controls">

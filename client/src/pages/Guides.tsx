@@ -18,7 +18,7 @@ export default function Guides({ slug }: { slug?: string }) {
   if (guide) {
     return (
       <main className={`guide-shell guide-detail accent-${guide.accent}`}>
-        <header className="guide-nav"><a className="guide-brand" href="/"><ShieldCheck size={20}/>Fraud Shield</a><a className="guide-back" href="/guides"><ArrowLeft size={16}/>All guides</a></header>
+        <header className="guide-nav"><a className="guide-brand" href="/"><ShieldCheck size={20}/>Experian Shield</a><a className="guide-back" href="/guides"><ArrowLeft size={16}/>All guides</a></header>
         <div className="guide-detail-hero">
           <span className="guide-kicker">SCAM GUIDE {guide.number} · {guide.shortTitle.toUpperCase()}</span>
           <h1>{guide.title}</h1>
@@ -36,15 +36,15 @@ export default function Guides({ slug }: { slug?: string }) {
             <a className="official-link" href="https://www.cybercrime.gov.in/" target="_blank" rel="noreferrer">India cybercrime reporting <ExternalLink size={14}/></a>
           </aside>
         </div>
-        <footer className="guide-footer"><span>Guidance only—not proof of who contacted you.</span><a href="/">Check a message <ArrowRight size={15}/></a></footer>
+        <footer className="guide-footer"><span>Independent educational project—not affiliated with Experian. Guidance is not proof of who contacted you.</span><a href="/">Check a message <ArrowRight size={15}/></a></footer>
       </main>
     );
   }
 
   return (
     <main className="guide-shell guide-index">
-      <header className="guide-nav"><a className="guide-brand" href="/"><ShieldCheck size={20}/>Fraud Shield</a><a className="guide-back" href="/"><ArrowLeft size={16}/>Back to checker</a></header>
-      <section className="guide-index-hero"><span className="guide-kicker">THE PRESSURE PLAYBOOK</span><h1>Know the trick.<br/><em>Take back a moment.</em></h1><p>Short, practical guides for the three scam approaches Fraud Shield checks. Learn the warning signs, then try a sample in the checker.</p>
+      <header className="guide-nav"><a className="guide-brand" href="/"><ShieldCheck size={20}/>Experian Shield</a><a className="guide-back" href="/"><ArrowLeft size={16}/>Back to checker</a></header>
+      <section className="guide-index-hero"><span className="guide-kicker">THE PRESSURE PLAYBOOK</span><h1>Know the trick.<br/><em>Take back a moment.</em></h1><p>Short, practical guides for the three scam approaches Experian Shield checks. Learn the warning signs, then try a sample in the checker.</p>
         <label className="guide-search"><Search size={19}/><span className="sr-only">Search the scam guides</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search KYC, parcel, police…" /></label>
       </section>
       <section className="guide-card-grid" aria-label="Scam guides">
@@ -55,7 +55,7 @@ export default function Guides({ slug }: { slug?: string }) {
         {visibleGuides.length === 0 && <p className="guide-empty">No guide matches that search. Try “bank”, “parcel”, or “police”.</p>}
       </section>
       <section className="guide-help-banner"><div><CircleHelp size={25}/><span><b>Already paid or shared details?</b><small>There are calm, practical steps you can take now.</small></span></div><a className="guide-button" href="/help">Get help now <ArrowRight size={17}/></a></section>
-      <footer className="guide-footer"><span>Message content isn’t stored when you use the checker.</span><a href="/">Go to the checker <ArrowRight size={15}/></a></footer>
+      <footer className="guide-footer"><span>Independent educational project—not affiliated with Experian. Message content isn’t stored by the checker.</span><a href="/">Go to the checker <ArrowRight size={15}/></a></footer>
     </main>
   );
 }

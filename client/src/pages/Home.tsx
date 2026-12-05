@@ -49,9 +49,10 @@ export default function Home() {
   return (
     <main className="fraud-shell">
       <header className="topbar">
-        <a className="brand" href="/"><span className="logo"><ShieldCheck size={22} /></span> Fraud Shield</a>
+        <a className="brand" href="/" aria-label="Experian Shield home"><span className="logo"><ShieldCheck size={22} /></span><span>Experian <b>Shield</b></span></a>
         <div className="topbar-actions"><a className="guides-link" href="/guides"><BookOpen size={16}/> Scam guides</a><span className="local-note"><LockKeyhole size={15} /> Your message is not saved</span></div>
       </header>
+      <div className="independent-note"><ShieldCheck size={17} aria-hidden="true" /><span>Independent educational project · Not affiliated with Experian, banks, or government agencies</span></div>
       <section className="intro"><div className="eyebrow"><span /> A calm second opinion</div><h1>Not sure about that<br /><em>message?</em></h1><p>Paste what you received. We’ll help you spot warning signs and choose a safer next step.</p></section>
 
       <section className="checker" aria-label="Check a message">
@@ -76,7 +77,7 @@ export default function Home() {
       <section className="scam-guides-home"><div className="section-heading"><span className="guide-mark"><BookOpen size={18}/></span><div><h2>Three pressure tricks to watch for</h2><p>Simple guides, real warning signs, and a sample you can check.</p></div><a href="/guides">All guides <ArrowRight size={16}/></a></div><div className="scam-guide-cards">{scamGuides.map(guide => <a href={`/guides/${guide.slug}`} className={`scam-guide-card home-${guide.accent}`} key={guide.slug}><span className="home-guide-number">{guide.number}</span><strong>{guide.shortTitle}</strong><span>{guide.subtitle}</span><span className="home-guide-open">Open guide <ArrowRight size={15}/></span></a>)}</div></section>
 
       <details className="tests-panel"><summary><span><CircleHelp size={18} /> Built-in test panel</span><span className="summary-note">8 sample messages</span></summary><div className="tests-content"><p>Run the built-in examples against the local rule-based detector. Sample inputs stay in your browser and are not sent to the AI service.</p><button className="test-button" onClick={runTests}>Run all tests <ArrowRight size={17} /></button>{tests && <div className="test-results"><strong>{tests.filter(test => test.passed).length} / {tests.length} passed</strong>{tests.map(test => <div className={`test-row ${test.passed ? "pass" : "fail"}`} key={test.label}><span>{test.passed ? "PASS" : "FAIL"} · {test.label}</span><span>Expected {test.expected} · Got {test.actual}</span></div>)}</div>}</div></details>
-      <footer className="footer"><span>Fraud Shield helps you pause. It cannot prove a message is genuine.</span><div className="footer-links"><a href="/help">Need help now?</a><a href="https://www.cybercrime.gov.in/" target="_blank" rel="noreferrer">India cybercrime reporting <ExternalLink size={14} /></a></div></footer>
+      <footer className="footer"><span>Experian Shield helps you pause. It cannot prove a message is genuine.</span><div className="footer-links"><a href="/help">Need help now?</a><a href="https://www.cybercrime.gov.in/" target="_blank" rel="noreferrer">India cybercrime reporting <ExternalLink size={14} /></a></div></footer>
     </main>
   );
 }

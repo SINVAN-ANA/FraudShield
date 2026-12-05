@@ -1,7 +1,7 @@
-# Fraud Shield — Plan and Design
+# Experian Shield — Plan and Design
 
 ## Product
-Fraud Shield is an English-first, first-contact scam checker for people in India who need a calm second opinion under pressure. The primary path is a large message/call-summary input, one clear “Check it” action, and a color-coded result with a plain-English explanation, warning signs, next step, confidence and engine label. It focuses on fake bank KYC, fake courier/parcel-fee requests, and digital-arrest/fake police/CBI approaches. It has a rule-based fallback if the LLM is unavailable.
+Experian Shield is an independent English-first, first-contact scam checker for people in India who need a calm second opinion under pressure. The primary path is a large message/call-summary input, one clear “Check it” action, and a color-coded result with a plain-English explanation, warning signs, next step, confidence and engine label. It focuses on fake bank KYC, fake courier/parcel-fee requests, and digital-arrest/fake police/CBI approaches. It has a rule-based fallback if the LLM is unavailable. It is not affiliated with Experian or any bank or agency.
 
 ## Pages and project structure
 - `client/src/pages/Home.tsx`: mobile-first checker, always-visible safety advice, the eight-case local test panel, and in-scope guide links.
